@@ -9,19 +9,16 @@ class Category extends Model
 {
     use HasFactory;
 
-    // Nama tabel yang digunakan (opsional jika sesuai konvensi)
     protected $table = 'categories';
 
-    // Primary key (opsional, default 'id')
     protected $primaryKey = 'id';
 
-    // Kolom yang boleh diisi (mass assignment)
     protected $fillable = [
         'name',
+        'slug',
         'description',
         'status'
     ];
 
-    // Jika tabel tidak menggunakan timestamps (created_at & updated_at)
     public $timestamps = true;
 }
