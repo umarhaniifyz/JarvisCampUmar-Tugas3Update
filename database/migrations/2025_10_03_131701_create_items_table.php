@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('items', function (Blueprint $table) {
             $table->id();
-            $table->string('name');              // kolom nama item
-            $table->text('description')->nullable(); // kolom deskripsi item (boleh kosong)
+            $table->string('name');                   // kolom nama item
+            $table->text('description')->nullable();  // kolom deskripsi item (boleh kosong)
+            $table->enum('status', ['tersedia', 'dipinjam'])->default('tersedia'); // status item
             $table->timestamps();
         });
     }
